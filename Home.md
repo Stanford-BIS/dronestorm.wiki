@@ -12,7 +12,7 @@ This repository runs on the general purpose computer.
 
 We can break what's happening into the usual control and estimation formulation.
 
-[[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_process.png|drone logic]]
+[[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_process.png|Processes that are occurring in flight]]
 
 Control: Controllers must figure out how to bring the craft to the desired state.
 
@@ -22,13 +22,11 @@ Sense: Sensors measure the quadcopter state.
 
 Estimate: Estimators work to infer the true quadcopter state from noisy or incomplete sensor data.
 
+[[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_process_planned.png|Processes to occur in flight with future development]]
+
 # General Purpose Computer Software Architecture
 
 The software is divided into separate processes
-
-## Redis Communication
-
-Redis is great. Redis allows for decoupling between software modules.
 
 ## Parallel Execution
 
@@ -42,6 +40,41 @@ while True:
     compute control output from state
 ```
 
+As an example of concurrency, let's say we decomposed the 
 
+```
+# User input module
+while True:
+    wait for user input data availability
+    read user input data
+    write user input data to database
+```
 
+```
+# Sensor communication module
+while True:
+    wait for sensor data availability
+    read sensor data
+    write sensor data to database
+```
 
+```
+# Control module
+while True:
+    wait for new sensor or user input data
+    compute new control command
+    write new control output to database
+```
+
+```
+# Flight control board communication module
+while True:
+    wait for new control command
+    send new control command to flight control board
+```
+
+## Redis Communication
+
+[Redis](https://redis.io/) is great. Redis decouples software modules without adding too much latency, allowing you to write software modules relatively independently and even in different languages, say if you maybe wanted to write the communication modules in C++ but a higher level path planning control module in Python.
+
+If redis doesn't scale well to many handle input/output from many concurrent processes, we can consider other interprocess communication strategies and libraries, specifically [ØMQ](http://zeromq.org/) or a raw shared memory interface.
