@@ -8,6 +8,8 @@ This repository runs on the general purpose computer.
 
 [[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_physical_connectivity.png|drone physical components and connectivity]]
 
+An example list of materials can be found on [this spreadsheet](https://docs.google.com/spreadsheets/d/1kUp0yU9eQEOTI0MkeTWsZpmVDJoawhyH5oZZiD9h-rI/edit?usp=sharing)
+
 # Processes
 
 We can break what's happening into the usual control and estimation formulation.
