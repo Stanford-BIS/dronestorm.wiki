@@ -1,14 +1,16 @@
-There are a couple of ways to understand the drone build
-1. Physical Components and Connectivity - Which components are physically connected?
-2. Processes - What logical and processes are going on and what do they do?
+There are a couple of ways to understand a drone build
+* [Components and Connectivity](#components-and-connectivity) - What are the components and how are they connected?
+* [Processes](#processes) - What is going on and how are the processes affecting each other?
 
-This repository runs on the general purpose computer.
+We also go into more detail on the [repository architecture](#general-purpose-computer---software-architecture) as it runs on the general purpose computer.
 
-# Physical Components and Connectivity
+# Components and Connectivity
+
+An example list of materials can be found on [this spreadsheet](https://docs.google.com/spreadsheets/d/1kUp0yU9eQEOTI0MkeTWsZpmVDJoawhyH5oZZiD9h-rI/edit?usp=sharing)
 
 [[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_physical_connectivity.png|drone physical components and connectivity]]
 
-An example list of materials can be found on [this spreadsheet](https://docs.google.com/spreadsheets/d/1kUp0yU9eQEOTI0MkeTWsZpmVDJoawhyH5oZZiD9h-rI/edit?usp=sharing)
+This code in this repository runs on the general purpose computer. The flight control board runs the [betaflight firmware](https://github.com/betaflight/betaflight). The electronic speed controllers run the (BLHeli_S firmware](https://github.com/bitdump/BLHeli) that came preflashed.
 
 # Processes
 
