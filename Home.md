@@ -24,11 +24,13 @@ Sense: Sensors measure the quadcopter state.
 
 Estimate: Estimators work to infer the true quadcopter state from noisy or incomplete sensor data.
 
+In the near future, the drone will have the ability to estimate its position in world coordinates (i.e. relative to its start location).
+
 [[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_process_planned.png|Processes to occur in flight with future development]]
 
-# General Purpose Computer Software Architecture
+# General Purpose Computer - Software Architecture
 
-The software is divided into separate processes
+The software running on the general purpose computer is divided into separate processes running concurrently.
 
 ## Parallel Execution
 
@@ -80,3 +82,5 @@ while True:
 [Redis](https://redis.io/) is great. Redis decouples software modules without adding too much latency, allowing you to write software modules relatively independently and even in different languages, say if you maybe wanted to write the communication modules in C++ but a higher level path planning control module in Python.
 
 If redis doesn't scale well to many handle input/output from many concurrent processes, we can consider other interprocess communication strategies and libraries, specifically [ØMQ](http://zeromq.org/) or a raw shared memory interface.
+
+[[https://github.com/Stanford-BIS/dronestorm/blob/master/doc/figure/drone_communication.png|Communications related to the general purpose computer]]
